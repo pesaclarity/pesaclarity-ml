@@ -39,7 +39,7 @@ jobs:
           repository: pesaclarity/rayo
           ref: ${{ env.RAYO_REF }}
           path: rayo
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: |
