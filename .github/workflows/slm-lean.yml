@@ -56,14 +56,14 @@ jobs:
       - run: |
           pip install --index-url https://download.pytorch.org/whl/cpu "$TORCH"
           pip install -r tool/slm/requirements.txt
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         if: ${{ !matrix.from_run }}
         with:
           name: tuned-${{ matrix.size }}
           path: tuned
           run-id: ${{ env.RUN }}
           github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         if: ${{ !matrix.from_run }}
         with:
           name: results-${{ matrix.size }}
@@ -71,14 +71,14 @@ jobs:
           run-id: ${{ env.RUN }}
           github-token: ${{ github.token }}
       # Or the model an earlier run of this workflow left, with its scores.
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         if: ${{ matrix.from_run }}
         with:
           name: lean-${{ matrix.size }}
           path: earlier
           run-id: ${{ matrix.from_run }}
           github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         if: ${{ matrix.from_run }}
         with:
           name: leanresults-${{ matrix.size }}
@@ -91,7 +91,7 @@ jobs:
           mv "results/eval-${{ matrix.size }}-tuned.json" "results/eval-${{ matrix.size }}-second.json"
           cp "results/eval-${{ matrix.size }}-second.json" "results/eval-${{ matrix.size }}-tuned.json"
           rm -f results/eval-*-polished.json results/eval-*-trim.json results/eval-*-prune*.json
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: data
           path: data
@@ -186,15 +186,15 @@ jobs:
       - run: |
           pip install "./rayo/convert[chat]" numpy==2.1.3 pydantic==2.10.3 pyyaml==6.0.2
           make -C rayo
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: lean-${{ matrix.size }}
           path: variants
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: leanresults-${{ matrix.size }}
           path: results
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: data
           path: data
@@ -245,11 +245,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: leanresults-*
           path: all
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: leanrayo-*
           path: all

@@ -73,7 +73,7 @@ jobs:
       - run: |
           pip install --index-url https://download.pytorch.org/whl/cpu "$TORCH"
           pip install -r tool/slm/requirements.txt
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: data
           path: data
@@ -121,15 +121,15 @@ jobs:
       - run: |
           pip install "./rayo/convert[chat]" numpy==2.1.3 pydantic==2.10.3 pyyaml==6.0.2
           make -C rayo
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: tuned-${{ matrix.size }}
           path: tuned
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: data
           path: data
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: results-${{ matrix.size }}
           path: results
@@ -175,11 +175,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: results-*
           path: all
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: rayo-*
           path: all
