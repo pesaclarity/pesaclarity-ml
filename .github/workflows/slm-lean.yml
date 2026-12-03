@@ -49,7 +49,7 @@ jobs:
             json_weight: 5
             from_run: "45861963159"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -174,8 +174,8 @@ jobs:
       matrix:
         size: [360M]
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           repository: pesaclarity/rayo
           ref: ${{ env.RAYO_REF }}
@@ -244,7 +244,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           pattern: leanresults-*
