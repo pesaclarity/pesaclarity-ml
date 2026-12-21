@@ -29,7 +29,7 @@ fl = [
 # the gate, PRV for the tighter figure. Opacus needs torch, which comes from PyTorch's CPU
 # index (tool.uv.sources below). No TensorFlow (removed in stage 5).
 torch = [
-    "torch>=2.6,<2.16",
+    "torch>=2.6,<2.17",
     "opacus>=1.6,<1.7",
     "onnx>=1.17,<2",
     "mlflow>=3.1,<4",
